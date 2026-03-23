@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sir Sadiq Library</title>
+    {# Link to the main stylesheet using Django static files system #}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-top">
+        <div class="brand">
+            <h1>Sir Sadiq Library</h1>
+        </div>
+
+        <nav class="main-nav">
+            <ul>
+                <li><a href="{% url 'pages:home' %}">Home</a></li>
+                <li><a href="{% url 'pages:about' %}">About</a></li>
+                <li><a href="{% url 'pages:contact' %}">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="page-content">
+    {# Each template will fill in this block with its own content #}
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+    <p>&copy; {% now "Y" %} Sir Sadiq Library. Waqas Sharif Project</p>
+</footer>
+
+</body>
+</html>

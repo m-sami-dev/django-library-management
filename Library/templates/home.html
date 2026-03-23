@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="page-section hero-section">
+    <h1>Welcome to the University Library</h1>
+    <p class="hero-description">Discover a world of knowledge at our comprehensive university library. We offer an extensive collection of books, digital resources, and study spaces designed to support your academic journey.</p>
+    <div class="hero-features">
+        <div class="feature">
+            <h3>Extensive Collection</h3>
+            <p>Over 500,000 books, journals, and digital resources across all disciplines.</p>
+        </div>
+        <div class="feature">
+            <h3>Modern Facilities</h3>
+            <p>Quiet study areas, group collaboration spaces, and computer labs.</p>
+        </div>
+        <div class="feature">
+            <h3>Expert Support</h3>
+            <p>Librarians and staff ready to help with research and academic needs.</p>
+        </div>
+    </div>
+</section>
+
+<section class="page-section">
+    <h2>Featured Books</h2>
+    {% if books %}
+    <div class="books-grid">
+        {% for book in books %}
+        <div class="book-card">
+            <h4>{{ book.title }}</h4>
+            <p><strong>Author:</strong> {{ book.author }}</p>
+            {% if book.published_date %}
+            <p><strong>Published:</strong> {{ book.published_date|date:"F Y" }}</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="no-books">No books in the library yet. <a href="{% url 'admin:pages_book_add' %}">Add some books</a> through the admin interface.</p>
+    {% endif %}
+</section>
+{% endblock %}
